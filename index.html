@@ -3,10 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Rock Facts</title>
+<style>
+  :root {
+    --bg: #f3f1ed;
+    --card: #ffffff;
+    --ink: #1f1d1a;
+    --soft: #625d55;
+    --line: #dcd7ce;
+    --red: #b3261e;
+    --key-bg: #ece8e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --card: #211f1c;
+      --ink: #ece8e1;
+      --soft: #a8a196;
+      --line: #38342f;
+      --red: #ff6b5e;
+      --key-bg: #2f2c28;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+  header { margin-bottom: 1.5rem; }
+  h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  header p { margin: 0.5rem 0 0; color: var(--soft); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 1.1rem;
+    margin-top: 1rem;
+  }
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+  h2 .n {
+    display: inline-block;
+    min-width: 1.6em;
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+  p { margin: 0.6rem 0 0; }
+  ol, ul { margin: 0.6rem 0 0; padding-left: 1.3rem; }
+  li { margin-top: 0.4rem; }
+  li:first-child { margin-top: 0; }
+  .note { color: var(--soft); font-size: 0.94rem; }
+  .red { color: var(--red); font-weight: 600; }
+  kbd {
+    display: inline-block;
+    padding: 0 0.4em;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--key-bg);
+    font: inherit;
+    font-size: 0.92em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  tr:first-child th, tr:first-child td { border-top: 0; }
+  th { width: 46%; padding-right: 0.75rem; font-weight: 600; }
+  dl { margin: 0.4rem 0 0; }
+  dt { margin-top: 0.9rem; font-weight: 600; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0.2rem 0 0; }
+</style>
 </head>
 <body>
-<h1>Rock Facts</h1>
-<p>Nothing here yet.</p>
+<main>
+
+<header>
+  <h1>Rock Facts</h1>
+  <p>Fact: it runs DOOM. Here is how to power it up and pair a PS5 controller.</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>Power it up</h2>
+  <ol>
+    <li>Plug a USB-C cable into the socket.</li>
+    <li>Plug the other end into a phone charger, a power bank or a computer.</li>
+  </ol>
+  <p>There is no power switch. The screen lights up and DOOM starts playing a demo without you. To turn it off, unplug it.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Pair the controller</h2>
+  <p class="note">You do this once. The controller is a PS5 DualSense.</p>
+  <ol>
+    <li>Unplug any USB cable from the controller and make sure it is off, with no lights showing. If it is lit, hold <kbd>PS</kbd> until the lights go out.</li>
+    <li>Hold <kbd>PS</kbd> and <kbd>Square</kbd> together for a little over 5 seconds, until the light bar flashes twice. Let go.</li>
+    <li>The light bar turns <span class="red">solid red</span> when it connects.</li>
+  </ol>
+  <p class="note">If <kbd>PS</kbd> + <kbd>Square</kbd> does nothing, hold <kbd>Create</kbd> and <kbd>PS</kbd> together until the light bar blinks, then let go.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Start a game</h2>
+  <ol>
+    <li>Press <kbd>Options</kbd> to open the menu.</li>
+    <li>Choose <strong>New Game</strong> with the D-pad and press <kbd>Cross</kbd>.</li>
+    <li>Pick the first episode, Knee-Deep in the Dead, then a difficulty.</li>
+  </ol>
+  <p class="note"><kbd>Circle</kbd> goes back one menu. <kbd>Options</kbd> closes the menu.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Buttons</h2>
+  <table>
+    <tr><th>Left stick</th><td>Walk and sidestep</td></tr>
+    <tr><th>Right stick</th><td>Turn</td></tr>
+    <tr><th>D-pad</th><td>Walk and turn</td></tr>
+    <tr><th><kbd>Square</kbd> or <kbd>R2</kbd></th><td>Fire</td></tr>
+    <tr><th><kbd>Cross</kbd> or <kbd>Triangle</kbd></th><td>Open doors, flip switches</td></tr>
+    <tr><th><kbd>L2</kbd></th><td>Run, while held</td></tr>
+    <tr><th><kbd>L1</kbd> / <kbd>R1</kbd></th><td>Previous / next weapon</td></tr>
+    <tr><th><kbd>Create</kbd></th><td>Map</td></tr>
+    <tr><th><kbd>Options</kbd></th><td>Menu</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">5</span>If something is off</h2>
+  <dl>
+    <dt>Playing again later</dt>
+    <dd>Plug it in and tap <kbd>PS</kbd> once. The light bar goes red again. No pairing needed.</dd>
+
+    <dt>The light bar never turns red</dt>
+    <dd>Unplug it, plug it back in, and do the pairing steps again, starting with the controller fully off. Only one controller connects at a time.</dd>
+
+    <dt>One tap of PS wakes the PS5 instead</dt>
+    <dd>The controller goes back to whatever it used last. Hold <kbd>PS</kbd> + <kbd>Square</kbd> for about 3 seconds, until the lights blink, to switch it to DOOM.</dd>
+
+    <dt>Getting the controller back on the PS5</dt>
+    <dd>Connect it to the console with a USB cable and press <kbd>PS</kbd>. After that you can unplug the cable.</dd>
+
+    <dt>The screen stays dark</dt>
+    <dd>Try a different cable or charger.</dd>
+
+    <dt>There is no sound</dt>
+    <dd>Correct. This one is silent.</dd>
+  </dl>
+</section>
+
+</main>
 </body>
 </html>
