@@ -4,176 +4,308 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0605">
+<meta name="color-scheme" content="dark">
 <title>Rock Facts</title>
 <style>
   :root {
-    --bg: #f3f1ed;
-    --card: #ffffff;
-    --ink: #1f1d1a;
-    --soft: #625d55;
-    --line: #dcd7ce;
-    --red: #b3261e;
-    --key-bg: #ece8e1;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171614;
-      --card: #211f1c;
-      --ink: #ece8e1;
-      --soft: #a8a196;
-      --line: #38342f;
-      --red: #ff6b5e;
-      --key-bg: #2f2c28;
-    }
+    --bg: #0b0605;
+    --card: rgba(15, 8, 6, 0.9);
+    --ink: #eadfd2;
+    --soft: #b39c8a;
+    --line: #4a1a10;
+    --blood: #d4200f;
+    --ember: #ff7a1a;
+    --flame: #ffc637;
+    --key-bg: #2a1712;
+    --heavy: Impact, "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
   body {
     margin: 0;
-    background: var(--bg);
+    min-height: 100vh;
     color: var(--ink);
     font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% 100%, rgba(150, 22, 6, 0.55), transparent 70%),
+      radial-gradient(90% 40% at 50% 0%, rgba(90, 14, 6, 0.35), transparent 75%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  /* grit */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.75  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.9 -0.25'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #fire {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 100%;
+    height: 52vh;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
   main {
+    position: relative;
+    z-index: 1;
     max-width: 34rem;
     margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+    padding: 1.75rem 1rem 0;
   }
-  header { margin-bottom: 1.5rem; }
+  header { margin-bottom: 1.6rem; text-align: center; }
   h1 {
     margin: 0;
-    font-size: 2.4rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--heavy);
+    font-weight: 900;
+    font-size: clamp(3.4rem, 19vw, 5.6rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ember);
+    background: linear-gradient(180deg, #fff1b0 0%, var(--flame) 28%, var(--ember) 55%, var(--blood) 82%, #6b0d05 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #2a0703) drop-shadow(0 0 18px rgba(212, 32, 15, 0.55));
   }
-  header p { margin: 0.5rem 0 0; color: var(--soft); }
+  header p {
+    margin: 0.9rem auto 0;
+    max-width: 26rem;
+    color: var(--soft);
+  }
+  header p b { color: var(--ink); }
   section {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 1rem 1.1rem 1.1rem;
-    margin-top: 1rem;
+    border-top: 3px solid var(--blood);
+    border-radius: 2px;
+    padding: 1rem 1.1rem 1.15rem;
+    margin-top: 1.1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   }
   h2 {
-    margin: 0 0 0.6rem;
-    font-size: 1.2rem;
-    line-height: 1.25;
+    margin: 0 0 0.7rem;
+    font-family: var(--heavy);
+    font-weight: 900;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--flame);
+    text-shadow: 0 2px 0 #2a0703;
   }
   h2 .n {
     display: inline-block;
-    min-width: 1.6em;
-    color: var(--red);
-    font-variant-numeric: tabular-nums;
+    min-width: 1.35em;
+    color: var(--blood);
   }
   p { margin: 0.6rem 0 0; }
-  ol, ul { margin: 0.6rem 0 0; padding-left: 1.3rem; }
-  li { margin-top: 0.4rem; }
+  ol { margin: 0.6rem 0 0; padding-left: 1.4rem; }
+  ol li::marker { color: var(--ember); font-weight: 700; }
+  li { margin-top: 0.45rem; }
   li:first-child { margin-top: 0; }
-  .note { color: var(--soft); font-size: 0.94rem; }
-  .red { color: var(--red); font-weight: 600; }
+  strong { color: #fff; }
+  .note { color: var(--soft); font-size: 0.95rem; }
+  .red { color: #ff3a26; font-weight: 700; text-shadow: 0 0 10px rgba(255, 40, 20, 0.6); }
+  .hell { color: var(--ember); font-weight: 700; }
   kbd {
     display: inline-block;
-    padding: 0 0.4em;
-    border: 1px solid var(--line);
-    border-bottom-width: 2px;
-    border-radius: 6px;
+    padding: 0 0.42em;
+    border: 1px solid #6a2a1c;
+    border-bottom-width: 3px;
+    border-radius: 3px;
     background: var(--key-bg);
+    color: #ffe9c9;
     font: inherit;
     font-size: 0.92em;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
   }
   table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; }
   th, td {
     text-align: left;
     vertical-align: top;
-    padding: 0.5rem 0;
+    padding: 0.55rem 0;
     border-top: 1px solid var(--line);
   }
   tr:first-child th, tr:first-child td { border-top: 0; }
   th { width: 46%; padding-right: 0.75rem; font-weight: 600; }
   dl { margin: 0.4rem 0 0; }
-  dt { margin-top: 0.9rem; font-weight: 600; }
+  dt { margin-top: 1rem; font-weight: 700; color: var(--flame); }
   dt:first-child { margin-top: 0; }
   dd { margin: 0.2rem 0 0; }
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 1rem 30vh;
+    text-align: center;
+    font-family: var(--heavy);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff1b0;
+    text-shadow: 0 0 3px #000, 0 0 3px #000, 0 2px 0 #1a0402, 0 0 14px #000, 0 0 26px #000;
+  }
 </style>
 </head>
 <body>
+<canvas id="fire" width="96" height="64" aria-hidden="true"></canvas>
 <main>
 
 <header>
   <h1>Rock Facts</h1>
-  <p>Fact: it runs DOOM. Here is how to power it up and pair a PS5 controller.</p>
+  <p><b>Fact: it runs DOOM.</b> Hell is not going to clear itself. Do what this page says, in order, and nobody gets hurt except the demons.</p>
 </header>
 
 <section>
-  <h2><span class="n">1</span>Power it up</h2>
+  <h2><span class="n">1</span>Feed it power</h2>
   <ol>
-    <li>Plug a USB-C cable into the socket.</li>
-    <li>Plug the other end into a phone charger, a power bank or a computer.</li>
+    <li>Jam a USB-C cable into the socket.</li>
+    <li>Other end goes into a phone charger, a power bank or a computer. It is not picky.</li>
   </ol>
-  <p>There is no power switch. The screen lights up and DOOM starts playing a demo without you. To turn it off, unplug it.</p>
+  <p>No power switch. No mercy. The screen lights up and DOOM starts playing a demo without you. To kill it, pull the plug.</p>
 </section>
 
 <section>
-  <h2><span class="n">2</span>Pair the controller</h2>
-  <p class="note">You do this once. The controller is a PS5 DualSense.</p>
+  <h2><span class="n">2</span>Bind the controller</h2>
+  <p class="note">A one-time ritual. The controller is a PS5 DualSense.</p>
   <ol>
-    <li>Unplug any USB cable from the controller and make sure it is off, with no lights showing. If it is lit, hold <kbd>PS</kbd> until the lights go out.</li>
+    <li>Rip any USB cable out of the controller and make sure it is dead: no lights showing. If it is lit, hold <kbd>PS</kbd> until the lights go out.</li>
     <li>Hold <kbd>PS</kbd> and <kbd>Square</kbd> together for a little over 5 seconds, until the light bar flashes twice. Let go.</li>
-    <li>The light bar turns <span class="red">solid red</span> when it connects.</li>
+    <li>The light bar turns <span class="red">solid red</span>. Blood red. It is yours now.</li>
   </ol>
-  <p class="note">If <kbd>PS</kbd> + <kbd>Square</kbd> does nothing, hold <kbd>Create</kbd> and <kbd>PS</kbd> together until the light bar blinks, then let go.</p>
+  <p class="note">If <kbd>PS</kbd> + <kbd>Square</kbd> does nothing, hold <kbd>Create</kbd> and <kbd>PS</kbd> together until the light bar blinks, then let go. If that does nothing either, section 5 is waiting for you.</p>
 </section>
 
 <section>
-  <h2><span class="n">3</span>Start a game</h2>
+  <h2><span class="n">3</span>Go to hell</h2>
   <ol>
     <li>Press <kbd>Options</kbd> to open the menu.</li>
     <li>Choose <strong>New Game</strong> with the D-pad and press <kbd>Cross</kbd>.</li>
-    <li>Pick the first episode, Knee-Deep in the Dead, then a difficulty.</li>
+    <li>Pick the first episode, Knee-Deep in the Dead. Then pick how much you want to suffer.</li>
   </ol>
-  <p class="note"><kbd>Circle</kbd> goes back one menu. <kbd>Options</kbd> closes the menu.</p>
+  <p class="note"><kbd>Circle</kbd> backs out one menu. <kbd>Options</kbd> closes it. Cowards use both.</p>
 </section>
 
 <section>
-  <h2><span class="n">4</span>Buttons</h2>
+  <h2><span class="n">4</span>How to kill things</h2>
   <table>
     <tr><th>Left stick</th><td>Walk and sidestep</td></tr>
     <tr><th>Right stick</th><td>Turn</td></tr>
     <tr><th>D-pad</th><td>Walk and turn</td></tr>
-    <tr><th><kbd>Square</kbd> or <kbd>R2</kbd></th><td>Fire</td></tr>
+    <tr><th><kbd>Square</kbd> or <kbd>R2</kbd></th><td>Fire. Do this a lot.</td></tr>
     <tr><th><kbd>Cross</kbd> or <kbd>Triangle</kbd></th><td>Open doors, flip switches</td></tr>
     <tr><th><kbd>L2</kbd></th><td>Run, while held</td></tr>
     <tr><th><kbd>L1</kbd> / <kbd>R1</kbd></th><td>Previous / next weapon</td></tr>
-    <tr><th><kbd>Create</kbd></th><td>Map</td></tr>
+    <tr><th><kbd>Create</kbd></th><td>Map, for the lost</td></tr>
     <tr><th><kbd>Options</kbd></th><td>Menu</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">5</span>If something is off</h2>
+  <h2><span class="n">5</span>When it all goes to hell</h2>
   <dl>
-    <dt>Playing again later</dt>
-    <dd>Plug it in and tap <kbd>PS</kbd> once. The light bar goes red again. No pairing needed.</dd>
+    <dt>Coming back for more</dt>
+    <dd>Plug it in and tap <kbd>PS</kbd> once. The light bar goes red again. No ritual needed.</dd>
 
     <dt>The light bar never turns red</dt>
-    <dd>Unplug it, plug it back in, and do the pairing steps again, starting with the controller fully off. Only one controller connects at a time.</dd>
+    <dd>Unplug it, plug it back in, and do the binding again from the top, with the controller fully off. One controller at a time. It does not share.</dd>
 
     <dt>One tap of PS wakes the PS5 instead</dt>
-    <dd>The controller goes back to whatever it used last. Hold <kbd>PS</kbd> + <kbd>Square</kbd> for about 3 seconds, until the lights blink, to switch it to DOOM.</dd>
+    <dd>The controller crawls back to whatever it used last. Hold <kbd>PS</kbd> + <kbd>Square</kbd> for about 3 seconds, until the lights blink, to drag it back to DOOM.</dd>
 
     <dt>Getting the controller back on the PS5</dt>
-    <dd>Connect it to the console with a USB cable and press <kbd>PS</kbd>. After that you can unplug the cable.</dd>
+    <dd>Connect it to the console with a USB cable and press <kbd>PS</kbd>. After that you can unplug the cable. Deserter.</dd>
 
     <dt>The screen stays dark</dt>
-    <dd>Try a different cable or charger.</dd>
+    <dd>Try a different cable or charger. Bad cables are the real demons.</dd>
 
     <dt>There is no sound</dt>
-    <dd>Correct. This one is silent.</dd>
+    <dd>Correct. This one is silent. Supply your own screaming.</dd>
+
+    <dt>None of this works</dt>
+    <dd><span class="hell">Go to hell.</span> Then text whoever mailed you this.</dd>
   </dl>
 </section>
 
 </main>
+
+<footer id="end">Kill one demon. That counts as winning.</footer>
+
+<script>
+(function () {
+  var c = document.getElementById('fire');
+  var ctx = c.getContext && c.getContext('2d');
+  if (!ctx) return;
+  var W = c.width, H = c.height, TOP = 36;
+  var px = new Uint8Array(W * H);
+
+  // black -> blood -> ember -> flame -> white, fading to clear at the cold end
+  var stops = [
+    [0.00,  10,   4,   3,   0],
+    [0.12,  70,   8,   4, 150],
+    [0.35, 190,  28,   8, 235],
+    [0.58, 232,  95,  12, 255],
+    [0.78, 250, 170,  30, 255],
+    [0.92, 255, 225, 110, 255],
+    [1.00, 255, 250, 225, 255]
+  ];
+  var pal = [];
+  for (var i = 0; i <= TOP; i++) {
+    var t = i / TOP, k = 1;
+    while (k < stops.length - 1 && stops[k][0] < t) k++;
+    var a = stops[k - 1], b = stops[k], f = (t - a[0]) / (b[0] - a[0]);
+    pal.push([1, 2, 3, 4].map(function (j) { return Math.round(a[j] + (b[j] - a[j]) * f); }));
+  }
+
+  for (var x = 0; x < W; x++) px[(H - 1) * W + x] = TOP;
+
+  function step() {
+    for (var x = 0; x < W; x++) {
+      for (var y = 1; y < H; y++) {
+        var src = y * W + x, p = px[src];
+        if (p === 0) { px[src - W] = 0; continue; }
+        var r = (Math.random() * 3) | 0;
+        var dst = src - W - r + 1;
+        if (dst < 0) continue;
+        var cool = (r & 1) + (Math.random() < 0.55 ? 1 : 0);
+        px[dst] = p > cool ? p - cool : 0;
+      }
+    }
+  }
+
+  var img = ctx.createImageData(W, H);
+  function draw() {
+    var d = img.data;
+    for (var i = 0, n = W * H; i < n; i++) {
+      var q = pal[px[i]], o = i * 4;
+      d[o] = q[0]; d[o + 1] = q[1]; d[o + 2] = q[2]; d[o + 3] = q[3];
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  for (var s = 0; s < 120; s++) step();
+  draw();
+
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+
+  var last = 0;
+  function frame(now) {
+    if (!document.hidden && now - last > 60) { last = now; step(); draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
