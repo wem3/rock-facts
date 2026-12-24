@@ -59,7 +59,7 @@
     z-index: 1;
     max-width: 34rem;
     margin: 0 auto;
-    padding: 1.75rem 1rem 0;
+    padding: 1.75rem 1rem 24vh;
   }
   header { margin-bottom: 1.6rem; text-align: center; }
   h1 {
@@ -143,17 +143,34 @@
   dt { margin-top: 1rem; font-weight: 700; color: var(--flame); }
   dt:first-child { margin-top: 0; }
   dd { margin: 0.2rem 0 0; }
-  footer {
-    position: relative;
-    z-index: 1;
-    padding: 3rem 1rem 30vh;
+  .tagline {
+    margin: 0;
+    padding: 3rem 0 2.6rem;
     text-align: center;
     font-family: var(--heavy);
     font-size: 1.5rem;
+    line-height: 1.3;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #fff1b0;
     text-shadow: 0 0 3px #000, 0 0 3px #000, 0 2px 0 #1a0402, 0 0 14px #000, 0 0 26px #000;
+  }
+  .disclaimer { margin-top: 0; border-top-color: var(--ember); }
+  .disclaimer p { margin: 0; font-size: 0.95rem; }
+  .disclaimer .warn {
+    font-family: var(--heavy);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: var(--flame);
+  }
+  .disclaimer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #000;
   }
 </style>
 </head>
@@ -237,9 +254,14 @@
   </dl>
 </section>
 
-</main>
+<p class="tagline">Kill one demon. That counts as winning.</p>
 
-<footer id="end">Kill one demon. That counts as winning.</footer>
+<section class="disclaimer">
+  <p><span class="warn">DISCLAIMER:</span> many, many goats and one filament deposit materials printer were harmed in the making of this project. Fuck em'. They couldn't kill a Beholder if they tried.</p>
+  <img src="goats.jpg" width="1080" height="1440" loading="lazy" alt="A 3D printer with a heap of broken gold goat trophies and plinths on its print bed, and a string-covered failed knight print on top.">
+</section>
+
+</main>
 
 <script>
 (function () {
